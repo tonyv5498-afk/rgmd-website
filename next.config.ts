@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       // Duplicate city pages that were live alongside the -mi versions.
       { source: "/service-area/sterling-heights", destination: "/service-area/sterling-heights-mi/", permanent: true },
       { source: "/service-area/richmond", destination: "/service-area/richmond-mi/", permanent: true },
+      // Bat guano and rodent dropping pages were merged into one page.
+      { source: "/services/bat-guano-remediation", destination: "/services/rodent-bat-remediation/", permanent: true },
+      { source: "/services/rodent-droppings-cleanup", destination: "/services/rodent-bat-remediation/", permanent: true },
       // WordPress system URLs Google may still request.
       { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/:file(wp-sitemap-.+\\.xml)", destination: "/sitemap.xml", permanent: true },

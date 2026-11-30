@@ -7,7 +7,7 @@ import { EMAILJS } from "@/lib/emailjs";
 import { track } from "@/lib/gtm";
 import { sendLeadToCrm } from "@/lib/crmLead";
 
-const DAMAGE_TYPES = ["Water", "Mold", "Fire", "Odor", "Bat / Rodent", "Other"];
+const DAMAGE_TYPES = ["Water", "Mold", "Fire", "Odor", "Bat / Rodent", "Biohazard", "Other"];
 
 type Status = "idle" | "sending" | "sent" | "error";
 

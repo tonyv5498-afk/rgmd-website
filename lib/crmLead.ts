@@ -16,6 +16,7 @@ const PROJECT_TYPE: Record<string, string> = {
   Fire: "Fire",
   Odor: "Odor",
   "Bat / Rodent": "Other",
+  Biohazard: "Other",
   Other: "Other",
 };
 
@@ -39,7 +40,7 @@ export async function sendLeadToCrm(l: CrmLead): Promise<void> {
   const address = [l.street, cityLine].filter(Boolean).join(", ");
   const message = [
     l.description,
-    l.damageType === "Bat / Rodent" ? "Damage type: Bat / Rodent" : "",
+    ["Bat / Rodent", "Biohazard"].includes(l.damageType) ? `Damage type: ${l.damageType}` : "",
     l.zipNote,
     `Submitted from: ${l.page || l.source}`,
   ].filter(Boolean).join("\n\n");
