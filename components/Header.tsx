@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { SITE } from "@/data/site";
 import { SERVICES } from "@/data/services";
+import { AUDIENCES } from "@/data/audiences";
 import { IconChevron, IconPhone } from "@/components/Icons";
 
 export default function Header() {
@@ -40,8 +41,17 @@ export default function Header() {
               ))}
             </ul>
           </details>
+          <details className="nav-drop">
+            <summary>Who We Serve <IconChevron size={16} /></summary>
+            <ul>
+              <li><Link href="/who-we-serve/" onClick={close}>Who We Serve</Link></li>
+              {AUDIENCES.map((a) => (
+                <li key={a.slug}><Link href={`/who-we-serve/${a.slug}/`} onClick={close}>{a.name}</Link></li>
+              ))}
+              <li><Link href="/commercial/" onClick={close}>Commercial Properties</Link></li>
+            </ul>
+          </details>
           <Link href="/service-area/" onClick={close}>Service Area</Link>
-          <Link href="/commercial/" onClick={close}>Commercial</Link>
           <Link href="/insurance-help/" onClick={close}>Insurance Help</Link>
           <Link href="/contact/" onClick={close}>Contact</Link>
           <a href={SITE.phoneHref} className="btn btn-call nav-call"><IconPhone size={18} /><span className="phone">{SITE.phone}</span></a>

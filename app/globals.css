@@ -423,3 +423,10 @@ legend { font: 700 .8rem/1.2 var(--f-display); text-transform: uppercase; letter
 .carrier-list .carrier-more { border-style: dashed; font-weight: 600; color: var(--ink-2); background: none; }
 .carriers .note { margin: 0; }
 .carriers-section { padding-top: 40px; padding-bottom: 0; }
+
+/* Who We Serve: sourced statistic */
+.stat-callout { margin: 28px 0 0; padding: 18px 20px; border: 2px solid var(--ink); border-left: 8px solid var(--mark); background: var(--paper-2); }
+.stat-callout p { margin: 0; font-size: 1.1rem; }
+.stat-callout strong { font-size: 2rem; line-height: 1; margin-right: 4px; color: var(--ink); }
+.stat-callout figcaption { margin-top: 8px; font-size: .85rem; color: var(--ink-2, #555); }
+.footer-col ul + .footer-head { margin-top: 24px; }

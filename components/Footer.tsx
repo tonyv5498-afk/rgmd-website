@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SITE, GUARANTEE_LINE } from "@/data/site";
 import { SERVICES } from "@/data/services";
+import { AUDIENCES } from "@/data/audiences";
 import { COUNTY_ORDER, citiesByCounty } from "@/data/cities";
 
 export default function Footer() {
@@ -23,6 +24,10 @@ export default function Footer() {
             <li><Link href="/insurance-help/">Insurance Help</Link></li>
             <li><Link href="/commercial/">Commercial</Link></li>
             <li><Link href="/commercial-mitigation-plan/">Commercial Mitigation Plan</Link></li>
+          </ul>
+          <p className="footer-head">Who We Serve</p>
+          <ul>
+            {AUDIENCES.map((a) => <li key={a.slug}><Link href={`/who-we-serve/${a.slug}/`}>{a.name}</Link></li>)}
           </ul>
         </div>
         <div className="footer-col footer-cities">
