@@ -6,6 +6,7 @@ import { SITE } from "@/data/site";
 import { EMAILJS } from "@/lib/emailjs";
 import { track } from "@/lib/gtm";
 import { sendLeadToCrm } from "@/lib/crmLead";
+import { getAttribution } from "@/lib/attribution";
 
 const DAMAGE_TYPES = ["Water", "Mold", "Fire", "Odor", "Bat / Rodent", "Biohazard", "Other"];
 
@@ -52,6 +53,7 @@ export default function RequestForm({ source = "website", variant = "full" }: { 
       source,
       page: typeof window !== "undefined" ? window.location.href : "",
       zipNote: excluded ? "NOTE: this ZIP is on the excluded list." : "",
+      attribution: getAttribution(),
     };
     try {
       // Email the lead and file it in the CRM at the same time. Either one landing counts
@@ -73,6 +75,8 @@ export default function RequestForm({ source = "website", variant = "full" }: { 
             source,
             page: lead.page,
             zip_note: lead.zipNote,
+            gclid: lead.attribution.gclid || "",
+            utm_campaign: lead.attribution.utm_campaign || "",
           },
           { publicKey: EMAILJS.publicKey },
         ),
