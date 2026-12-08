@@ -1,4 +1,3 @@
-import type { Attribution } from "@/lib/attribution";
 // Sends website service requests to the RGMD CRM (Firebase project "rgmd-crm") as a
 // web lead. They show up under the CRM's "Leads" button, where "Create Job" turns
 // one into a job. Uses the Firestore REST API, so the site needs no Firebase SDK.
@@ -25,7 +24,6 @@ export type CrmLead = {
   name: string; phone: string; email: string;
   street: string; city: string; state: string; zip: string;
   damageType: string; description: string; source: string; page: string; zipNote: string;
-  attribution?: Attribution;
 };
 
 const str = (v: string) => ({ stringValue: v });
@@ -62,17 +60,6 @@ export async function sendLeadToCrm(l: CrmLead): Promise<void> {
           source: str(`website:${l.source}`),
           reviewed: { booleanValue: false },
           dismissed: { booleanValue: false },
-          // Ad-click attribution (empty strings when the visit wasn't from a tagged link).
-          gclid: str(l.attribution?.gclid || ""),
-          gbraid: str(l.attribution?.gbraid || ""),
-          wbraid: str(l.attribution?.wbraid || ""),
-          fbclid: str(l.attribution?.fbclid || ""),
-          utmSource: str(l.attribution?.utm_source || ""),
-          utmMedium: str(l.attribution?.utm_medium || ""),
-          utmCampaign: str(l.attribution?.utm_campaign || ""),
-          utmTerm: str(l.attribution?.utm_term || ""),
-          landingPage: str(l.attribution?.landing_page || ""),
-          clickCapturedAt: str(l.attribution?.captured_at || ""),
         },
       },
       updateTransforms: [{ fieldPath: "submittedAt", setToServerValue: "REQUEST_TIME" }],
