@@ -3,10 +3,14 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { GTM_ID, track } from "@/lib/gtm";
+import { captureAttribution } from "@/lib/attribution";
 
 // Loads Google Tag Manager and reports call-button taps as a `phone_click` event.
 // Form submissions report `form_submit` from RequestForm.
 export default function Analytics() {
+  // Save ad click IDs / UTMs on every landing, whether or not GTM is set.
+  useEffect(() => { captureAttribution(); }, []);
+
   useEffect(() => {
     if (!GTM_ID) return;
     const onClick = (e: MouseEvent) => {
